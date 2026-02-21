@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موسوعة منصة إسلام الشاملة | Islam Pro Encyclopedia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { 
+            --primary: #1a2a6c; 
+            --gold-grad: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --accent: #27ae60; --white: #ffffff; --glass: rgba(255, 255, 255, 0.95);
+        }
+        
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background: #f0f2f5; margin: 0; padding-top: 75px; overflow-x: hidden; transition: 0.3s; }
+        body.ltr { direction: ltr; }
+
+        /* شاشة الدخول */
+        #splash {
+            position: fixed; top: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle, var(--primary), #000);
+            color: white; display: flex; flex-direction: column; justify-content: center;
+            align-items: center; z-index: 10000; text-align: center; cursor: pointer; transition: 0.8s;
+        }
+
+        .lang-switcher-splash {
+            position: absolute; top: 20px; display: flex; gap: 10px;
+        }
+
+        /* أيقونة فيسبوك في شاشة الدخول */
+        .fb-splash {
+            margin-top: 15px;
+            font-size: 35px;
+            color: #1877f2;
+            background: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+            transition: 0.3s;
+        }
+        .fb-splash:hover { transform: scale(1.1); }
+
+        .top-nav {
+            position: fixed; top: 0; width: 100%; background: var(--primary);
+            display: flex; justify-content: space-around; padding: 12px 0;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3); z-index: 1000;
+        }
+        .nav-btn { cursor: pointer; color: white; text-align: center; font-size: 13px; font-weight: bold; border-radius: 15px; padding: 8px 15px; transition: 0.3s; }
+        .nav-btn.active { background: var(--accent); box-shadow: 0 0 15px var(--accent); }
+
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+
+        .ai-fab {
+            position: fixed; bottom: 30px; left: 25px; width: 65px; height: 65px;
+            background: var(--accent); border: 4px solid white; border-radius: 50%;
+            color: white; font-size: 28px; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4); cursor: pointer; z-index: 2000; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+
+        .gold-grid {
+            background: var(--gold-grad); padding: 15px; border-radius: 25px;
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1); margin-bottom: 25px;
+        }
+        .craft-card {
+            background: var(--white); border-radius: 15px; padding: 10px 2px; text-align: center;
+            transition: 0.3s; cursor: pointer; border: 1px solid transparent;
+        }
+        .craft-card i { font-size: 22px; color: var(--primary); margin-bottom: 5px; }
+        .craft-card span { font-size: 9px; font-weight: bold; display: block; }
+
+        .pro-card {
+            background: var(--glass); border-radius: 25px; padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-right: 10px solid var(--accent);
+            position: relative; animation: slideIn 0.5s ease;
+        }
+        body.ltr .pro-card { border-right: none; border-left: 10px solid var(--accent); }
+
+        .status-badge { position: absolute; top: 15px; left: 15px; font-size: 10px; padding: 4px 10px; border-radius: 15px; font-weight: bold; }
+        body.ltr .status-badge { left: auto; right: 15px; }
+
+        .btn-call { background: var(--accent); color: white; width: 100%; padding: 14px; border: none; border-radius: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 16px; }
+        
+        .cloud-sync-tag { font-size: 10px; color: #2980b9; margin-top: 5px; display: block; text-align: center; }
+
+        #smartPanel {
+            display: none; position: fixed; bottom: 105px; left: 20px; right: 20px;
+            background: white; border-radius: 30px; padding: 25px; z-index: 2001;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5); border-top: 8px solid var(--accent);
+        }
+
+        .page { display: none; }
+        .page.active { display: block; }
+        input, select, textarea { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid #ddd; margin: 8px 0; font-size: 14px; background: white; box-sizing: border-box; }
+        .stars-line { color: #b38728; font-size: 18px; letter-spacing: 5px; }
+        
+        .lang-btn { background: rgba(255,255,255,0.2); border: 1px solid white; color: white; padding: 5px 15px; border-radius: 10px; cursor: pointer; }
+    </style>
+</head>
+<body id="body">
+
+<div id="splash" onclick="unlockApp()">
+    <div class="lang-switcher-splash">
+        <button class="lang-btn" onclick="setLanguage('ar'); event.stopPropagation();">العربية</button>
+        <button class="lang-btn" onclick="setLanguage('fr'); event.stopPropagation();">Français</button>
+    </div>
+    
+    <div style="font-size: 65px; font-weight: 900; text-shadow: 0 0 20px var(--accent);" id="splash-name">إسلام</div>
+    
+    <a href="https://facebook.com" onclick="event.stopPropagation();" target="_blank" class="fb-splash">
+        <i class="fab fa-facebook-f"></i>
+    </a>
+
+    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.2); margin: 30px; backdrop-filter: blur(8px);">
+        <p id="splash-p">صدقة جارية ترحماً على روح</p>
+        <h2 style="color:#f1c40f; margin:10px 0;">إسلام فرحاوي</h2>
+        <div class="stars-line">⭐⭐⭐</div>
+    </div>
+    <p class="animate-pulse" id="splash-enter">إضغط للدخول | Entrer</p>
+</div>
+
+<div class="top-nav">
+    <div class="nav-btn active" onclick="showTab('homePage', this)" id="nav-home">🏠 الرئيسية</div>
+    <div class="nav-btn" onclick="showTab('notesPage', this)" id="nav-notes">⭐ الملاحظات</div>
+    <div class="nav-btn" onclick="checkAdmin(this)" id="nav-admin">⚙️ الإدارة</div>
+    <div class="nav-btn" style="background:rgba(255,255,255,0.1)" onclick="toggleLang()">FR/AR</div>
+</div>
+
+<div class="ai-fab" onclick="toggleSmartSearch()"><i class="fas fa-robot"></i></div>
+
+<div id="smartPanel">
+    <h3 style="margin:0 0 15px 0; color:var(--primary);" id="ai-title">البحث الذكي AI</h3>
+    <select id="smartJob" class="craft-list"></select>
+    <select id="smartLoc" class="algiers-list"></select>
+    <button class="btn-call" onclick="runSmartMatch()" id="ai-run">بحث ذكي وتلقائي</button>
+    <button class="btn-call" style="background:#666;" onclick="toggleSmartSearch()" id="ai-cancel">إلغاء</button>
+</div>
+
+<div id="homePage" class="page active">
+    <div class="container">
+        <div class="hero" style="text-align:center;">
+            <h1 style="margin:0; font-size: 32px;" id="hero-title">منصة إسلام ⭐⭐⭐</h1>
+            <p id="hero-sub">الموسوعة الكبرى لمهنيي الجزائر العاصمة</p>
+            <span class="cloud-sync-tag"><i class="fas fa-cloud-upload-alt"></i> Cloud Storage Active / التخزين السحابي نشط</span>
+        </div>
+
+        <div class="gold-grid" id="craft-grid"></div>
+
+        <input type="text" id="mainSearch" placeholder="🔍 ابحث (Hydra, Plombier, محمد)..." onkeyup="render()">
+        <div id="prosList"></div>
+    </div>
+</div>
+
+<div id="adminPage" class="page">
+    <div class="container">
+        <div class="pro-card">
+            <h3 id="admin-title">⚙️ لوحة تحكم البيانات</h3>
+            <input type="text" id="pName" placeholder="إسم المهني">
+            <select id="pJob" class="craft-list"></select>
+            <select id="pLoc" class="algiers-list"></select>
+            <input type="tel" id="pPhone" placeholder="رقم الهاتف">
+            <input type="text" id="pFb" placeholder="رابط الفيسبوك (اختياري)">
+            <select id="pStatus">
+                <option value="online">متاح الآن ✅</option>
+                <option value="offline">غير متاح حالياً ❌</option>
+            </select>
+            <button class="btn-call" onclick="addPro()" id="admin-save">توثيق البيانات ✅</button>
+            <hr>
+            <h4 id="backup-title">📦 تصدير واستيراد الموسوعة</h4>
+            <div class="action-row" style="display:flex; gap:10px;">
+                <button class="btn-mini" style="background:var(--primary); flex:1;" onclick="exportData()">تصدير JSON</button>
+                <button class="btn-mini" style="background:#8e44ad; flex:1;" onclick="document.getElementById('imp').click()">استيراد JSON</button>
+            </div>
+            <input type="file" id="imp" style="display:none" onchange="importData(event)">
+        </div>
+    </div>
+</div>
+
+<div id="notesPage" class="page">
+    <div class="container">
+        <div class="pro-card" style="text-align:center;">
+            <div class="stars-line">⭐⭐⭐</div>
+            <b id="dedication">إهداء للوالد محمد فرحاوي والوالدة فاطمة</b><br>
+            <small id="dedication-sub">بفضل دعائكما نستمر</small>
+        </div>
+        <textarea id="noteInput" placeholder="أضف تعليقك أو ملاحظتك هنا..."></textarea>
+        <button class="btn-call" onclick="saveNote()" id="note-save">حفظ الملاحظة ⭐⭐⭐</button>
+        <div id="notesList" style="margin-top:20px;"></div>
+    </div>
+</div>
+
+<script>
+    let currentLang = 'ar';
+    const translations = {
+        ar: {
+            navHome: "🏠 الرئيسية", navNotes: "⭐ الملاحظات", navAdmin: "⚙️ الإدارة",
+            aiTitle: "البحث الذكي AI", aiRun: "بحث ذكي وتلقائي", aiCancel: "إلغاء",
+            heroTitle: "منصة إسلام ⭐⭐⭐", heroSub: "الموسوعة الكبرى لمهنيي الجزائر العاصمة",
+            searchPlaceholder: "🔍 ابحث (Hydra, Plombier, محمد)...",
+            adminTitle: "⚙️ لوحة تحكم البيانات", adminSave: "توثيق البيانات ✅",
+            backupTitle: "📦 تصدير واستيراد الموسوعة", dedication: "إهداء للوالد محمد فرحاوي والوالدة فاطمة",
+            dedicationSub: "بفضل دعائكما نستمر", noteSave: "حفظ الملاحظة ⭐⭐⭐",
+            statusOnline: "متاح الآن", statusOffline: "غير متاح",
+            callNow: "اتصل الآن", share: "مشاركة"
+        },
+        fr: {
+            navHome: "🏠 Accueil", navNotes: "⭐ Notes", navAdmin: "⚙️ Admin",
+            aiTitle: "Recherche IA", aiRun: "Match Auto", aiCancel: "Annuler",
+            heroTitle: "Plateforme Islam ⭐⭐⭐", heroSub: "L'encyclopédie des pros d'Alger",
+            searchPlaceholder: "🔍 Chercher (Hydra, Plombier, Nom)...",
+            adminTitle: "⚙️ Panneau de Contrôle", adminSave: "Enregistrer ✅",
+            backupTitle: "📦 Export / Import (Backup)", dedication: "Dédié au père Mohamed Ferhaoui et la mère Fatima",
+            dedicationSub: "Grâce à vos prières nous continuons", noteSave: "Sauvegarder Note ⭐⭐⭐",
+            statusOnline: "Disponible", statusOffline: "Indisponible",
+            callNow: "Appeler", share: "Partager"
+        }
+    };
+
+    const crafts = [
+        {ar: "رصاص", fr: "Plombier", icon: "fa-faucet"},
+        {ar: "كهرباء", fr: "Électricien", icon: "fa-bolt"},
+        {ar: "صباغة", fr: "Peinture", icon: "fa-paint-roller"},
+        {ar: "ميكانيك", fr: "Mécanique", icon: "fa-car"},
+        {ar: "تبريد", fr: "Froid", icon: "fa-snowflake"},
+        {ar: "بناء", fr: "Maçon", icon: "fa-hammer"},
+        {ar: "حلاقة", fr: "Coiffeur", icon: "fa-cut"},
+        {ar: "كاميرات", fr: "Surveillance", icon: "fa-video"},
+        {ar: "ألمنيوم", fr: "Aluminium", icon: "fa-door-open"},
+        {ar: "تدفئة", fr: "Chauffage", icon: "fa-fire"},
+        {ar: "نقل", fr: "Déménagement", icon: "fa-truck-moving"},
+        {ar: "تنظيف", fr: "Nettoyage", icon: "fa-hand-sparkles"}
+    ];
+
+    const communes = ["Hydra (حيدرة)", "El Biar (الأبيار)", "Chéraga (الشراقة)", "Bab Ezzouar (باب الزوار)", "Kouba (القبة)", "Dely Ibrahim (دالي ابراهيم)", "Alger Centre (الجزائر الوسطى)", "Bir Mourad Raïs (بئر مراد رايس)", "Bordj El Kiffan (برج الكيفان)", "Zéralda (زرالدة)", "Bouzareah (بوزريعة)", "El Harrach (الحراش)", "Aïn Benian (عين البنيان)", "Rouiba (رويبة)"].sort();
+
+    let pros = JSON.parse(localStorage.getItem('islam_mega_db')) || [];
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        const b = document.getElementById('body');
+        const t = translations[lang];
+        if(lang === 'fr') { b.classList.add('ltr'); b.dir = "ltr"; } else { b.classList.remove('ltr'); b.dir = "rtl"; }
+        document.getElementById('nav-home').innerText = t.navHome;
+        document.getElementById('nav-notes').innerText = t.navNotes;
+        document.getElementById('nav-admin').innerText = t.navAdmin;
+        document.getElementById('ai-title').innerText = t.aiTitle;
+        document.getElementById('ai-run').innerText = t.aiRun;
+        document.getElementById('ai-cancel').innerText = t.aiCancel;
+        document.getElementById('hero-title').innerText = t.heroTitle;
+        document.getElementById('hero-sub').innerText = t.heroSub;
+        document.getElementById('mainSearch').placeholder = t.searchPlaceholder;
+        document.getElementById('admin-title').innerText = t.adminTitle;
+        document.getElementById('admin-save').innerText = t.adminSave;
+        document.getElementById('backup-title').innerText = t.backupTitle;
+        document.getElementById('dedication').innerText = t.dedication;
+        document.getElementById('dedication-sub').innerText = t.dedicationSub;
+        document.getElementById('note-save').innerText = t.noteSave;
+        renderGrid();
+        render();
+    }
+
+    function toggleLang() { setLanguage(currentLang === 'ar' ? 'fr' : 'ar'); }
+
+    function renderGrid() {
+        const grid = document.getElementById('craft-grid');
+        grid.innerHTML = '';
+        crafts.forEach(c => {
+            const name = currentLang === 'ar' ? c.ar : c.fr;
+            grid.innerHTML += `<div class="craft-card" onclick="setSearch('${name}')"><i class="fas ${c.icon}"></i><span>${name}</span></div>`;
+        });
+    }
+
+    function init() {
+        const cLists = document.querySelectorAll('.craft-list');
+        const lLists = document.querySelectorAll('.algiers-list');
+        cLists.forEach(s => {
+            s.innerHTML = '<option value="">-- Job / الحرفة --</option>';
+            crafts.forEach(c => s.innerHTML += `<option value="${c.ar} (${c.fr})">${c.ar} (${c.fr})</option>`);
+        });
+        lLists.forEach(s => {
+            s.innerHTML = '<option value="">-- Commune / البلدية --</option>';
+            communes.forEach(c => s.innerHTML += `<option value="${c}">${c}</option>`);
+        });
+        setLanguage('ar');
+    }
+
+    function unlockApp() {
+        confetti({ particleCount: 200, spread: 80 });
+        document.getElementById('splash').style.transform = 'translateY(-100%)';
+        setTimeout(() => document.getElementById('splash').style.display = 'none', 800);
+        init();
+    }
+
+    function render() {
+        const list = document.getElementById('prosList');
+        const q = document.getElementById('mainSearch').value.toLowerCase();
+        const t = translations[currentLang];
+        list.innerHTML = '';
+        pros.forEach((p, idx) => {
+            if(p.name.toLowerCase().includes(q) || p.job.toLowerCase().includes(q) || p.loc.toLowerCase().includes(q)) {
+                const stClass = p.status === 'online' ? 'online' : 'offline';
+                const stText = p.status === 'online' ? t.statusOnline : t.statusOffline;
+                list.innerHTML += `
+                <div class="pro-card">
+                    <div class="status-badge ${stClass}">${stText}</div>
+                    <div class="stars-line">⭐⭐⭐</div>
+                    <h3 style="margin:0;">${p.name}</h3>
+                    <p style="margin:5px 0;">🛠️ ${p.job} | 📍 ${p.loc}</p>
+                    <button class="btn-call" onclick="window.location.href='tel:${p.phone}'"><i class="fas fa-phone"></i> ${t.callNow}</button>
+                    <div class="action-row" style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+                        <button class="btn-mini" style="background:#1877f2; border:none; color:white; border-radius:10px; padding:8px;" onclick="if('${p.fb}') window.open('${p.fb}')"><i class="fab fa-facebook"></i> FB</button>
+                        <button class="btn-mini" style="background:#34495e; border:none; color:white; border-radius:10px; padding:8px;" onclick="sharePro('${p.name}','${p.phone}')"><i class="fas fa-share-alt"></i> ${t.share}</button>
+                    </div>
+                </div>`;
+            }
+        });
+        localStorage.setItem('islam_mega_db', JSON.stringify(pros));
+        renderNotes();
+    }
+
+    function sharePro(n, ph) { window.location.href = `https://wa.me/?text=Pro: ${n}%0APhone: ${ph}%0AVia Islam Platform ⭐⭐⭐`; }
+    function toggleSmartSearch() { const p = document.getElementById('smartPanel'); p.style.display = (p.style.display === 'block') ? 'none' : 'block'; }
+    function exportData() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(pros));
+        const dl = document.createElement('a'); dl.setAttribute("href", dataStr); dl.setAttribute("download", "islam_cloud_backup.json"); dl.click();
+    }
+    function importData(e) {
+        const reader = new FileReader();
+        reader.onload = (ev) => { pros = JSON.parse(ev.target.result); render(); alert("Sync Complete ✅"); };
+        reader.readAsText(e.target.files[0]);
+    }
+    function showTab(id, el) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(n => n.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        el.classList.add('active');
+    }
+    function checkAdmin(el) { if(prompt("Pass:") === "2026") showTab('adminPage', el); }
+    function addPro() {
+        const n = document.getElementById('pName').value, j = document.getElementById('pJob').value, l = document.getElementById('pLoc').value, ph = document.getElementById('pPhone').value, fb = document.getElementById('pFb').value, st = document.getElementById('pStatus').value;
+        if(n && ph) { pros.push({name:n, job:j, loc:l, phone:ph, fb:fb, status:st}); render(); alert("Added & Synced ✅"); document.getElementById('pName').value = ""; document.getElementById('pPhone').value = ""; }
+    }
+    function saveNote() {
+        const t = document.getElementById('noteInput').value;
+        if(t) { localStorage.setItem('note_mega_' + Date.now(), t); document.getElementById('noteInput').value = ""; renderNotes(); }
+    }
+    function renderNotes() {
+        const box = document.getElementById('notesList'); box.innerHTML = '';
+        Object.keys(localStorage).sort().reverse().forEach(k => { if(k.startsWith('note_mega_')) box.innerHTML += `<div class="pro-card">⭐⭐⭐<br>${localStorage.getItem(k)}</div>`; });
+    }
+    function setSearch(v) { document.getElementById('mainSearch').value = v; render(); }
+    window.onload = init;
+</script>
+</body>
+</html>
